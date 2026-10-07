@@ -1,0 +1,10 @@
+Twitter Sentiment Analysis using BERT
+====================================
+
+Training samples: 1500
+Validation samples: 828
+
+Accuracy: 0.6135
+Precision: 0.6222
+Recall: 0.6135
+F1 Score: 0.6122
