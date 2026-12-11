@@ -6,17 +6,9 @@ from transformers import (
     AutoModelForSequenceClassification
 )
 
-
-# ============================================================
-# CONFIGURATION
-# ============================================================
-
 MODEL_PATH = "./sentiment_model"
 
 
-# ============================================================
-# LOAD MODEL
-# ============================================================
 
 @st.cache_resource
 def load_model():
@@ -38,9 +30,7 @@ def load_model():
 tokenizer, model = load_model()
 
 
-# ============================================================
-# PAGE
-# ============================================================
+
 
 st.set_page_config(
     page_title="Twitter Sentiment Analysis",

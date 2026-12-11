@@ -60,28 +60,18 @@ val_df.columns = ["id", "entity", "sentiment", "text"]
 print("Validation shape:", val_df.shape)
 
 
-# ============================================================
-# 2. CLEAN DATA
-# ============================================================
-
 print("\nCleaning data...")
 
-# Remove missing text
 train_df = train_df.dropna(subset=["text"])
 val_df = val_df.dropna(subset=["text"])
 
-# Convert text to string
 train_df["text"] = train_df["text"].astype(str)
 val_df["text"] = val_df["text"].astype(str)
 
-# Remove empty text
 train_df = train_df[train_df["text"].str.strip() != ""]
 val_df = val_df[val_df["text"].str.strip() != ""]
 
 
-# ============================================================
-# 3. KEEP ONLY 3 SENTIMENT CLASSES
-# ============================================================
 
 allowed_sentiments = [
     "Negative",
@@ -98,13 +88,9 @@ val_df = val_df[
 ]
 
 
-# ============================================================
-# 4. BALANCED DATASET
-# ============================================================
 
 print("\nCreating balanced training dataset...")
 
-# Number of tweets per class
 SAMPLES_PER_CLASS = 500
 
 balanced_train = (
@@ -116,7 +102,6 @@ balanced_train = (
     )
 )
 
-# Shuffle dataset
 balanced_train = balanced_train.sample(
     frac=1,
     random_state=42
@@ -167,9 +152,6 @@ val_dataset = Dataset.from_pandas(
 )
 
 
-# ============================================================
-# 7. LOAD BERT TOKENIZER
-# ============================================================
 
 print("\nLoading BERT tokenizer...")
 
@@ -179,10 +161,6 @@ tokenizer = AutoTokenizer.from_pretrained(
     MODEL_NAME
 )
 
-
-# ============================================================
-# 8. TOKENIZATION
-# ============================================================
 
 def tokenize_function(examples):
 
