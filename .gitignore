@@ -1,0 +1,5 @@
+results/
+results_3000/
+sentiment_model_backup/
+__pycache__/
+*.pyc

@@ -1,0 +1,11 @@
+Twitter Sentiment Analysis using BERT
+Training samples: 3000
+Validation samples: 828
+eval_loss: 0.7276901006698608
+eval_accuracy: 0.711352657004831
+eval_precision: 0.7128061912278763
+eval_recall: 0.711352657004831
+eval_f1: 0.7089875870232674
+eval_runtime: 85.3638
+eval_samples_per_second: 9.7
+eval_steps_per_second: 1.218
